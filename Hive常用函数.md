@@ -156,8 +156,24 @@ lateral view explode(split(concat_ws(',',id,userid,phone),',') )b as bb`
  
    - `hive > SELECT aa.owner,aa.email FROM test lateral view json_tuple(data,'owner','email')aa AS owner,email ` 
 
+## cast（类型的显示转换） ##
+
+ - cast来显示的将一个数据转换成另一个数据类型
+ - 语法：cast(value AS TYPE)
+ - 若无法转为其他格式的类型，则将会返回NULL
+ - 隐式转换的规则大致如下:
+    - 任意数值类型都可以转换成更宽的数据类型（不会导致精度丢失）或者文本类型。
+    - 所有的文本类型都可以隐式地转换成另一种文本类型。也可转为double或者decimal，转换失败时抛异常。
+    - boolean不能做任何类型的转换
+    - 时间戳和日期可以隐式的转换成文本类型
 
 
-## cast ##
+ - 对于Date类型的数据，只能在Date、Timestamp以及String之间进行转换
+    - cast(date as date)   返回date类型
+    - cast(timestamp as date) timestamp中的年/月/日的值是依赖于当地的时区，结果返回date类型
+    - cast(string as date) 如果string是YYYY-MM-DD格式的，则相应的年/月/日的date类型的数据将会返回;但如果string不是YYYY-MM-DD格式的，结果则会返回NULL.
+    - cast(date as timestamp) 基于当地的时区，生成一个对应date的年/月/日的时间戳值。
+    - cast(date as string) date所代表的年/月/日时间将会转换成为YYYY-MM-DD的字符串。
+ 	 
 
 ## hive 正则表达式使用 ##
